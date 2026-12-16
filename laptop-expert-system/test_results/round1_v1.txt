@@ -1,0 +1,29 @@
+
+Testing knowledge base v1  (24 rules, 30 questions)
+
+Test Description                                       Expected                  Actual (CF)                       Qs  Result
+----------------------------------------------------------------------------------------------------------------------------------
+T1   No power at all, charger light off                faulty_charger            faulty_charger (0.70)             3   PASS
+T2   No power, charger light on, old battery           dead_battery              faulty_charger (0.70), dead_battery (0.70)3   FAIL - top was faulty_charger
+T3   No power, charger light on, battery fine          power_reset_needed        faulty_charger (0.70)             3   FAIL - top was faulty_charger; faulty_charger also suggested
+T4   Lights on but nothing on screen                   no_post_fault             no_post_fault (0.60)              4   PASS
+T5   Won't turn on after liquid spill                  physical_damage           physical_damage (0.85), faulty_charger (0.70)3   PASS
+T6   Slow, disk almost full                            low_disk_space            low_disk_space (0.80)             5   PASS
+T7   Slow, laptop hot and fan loud                     thermal_throttling        none                              5   FAIL - top was None
+T8   Slow, old laptop but disk is full                 low_disk_space            low_disk_space (0.80), ageing_hardware (0.50)5   FAIL - ageing_hardware also suggested
+T9   Slow with pop-ups                                 malware                   malware (0.80)                    5   PASS
+T10  No Wi-Fi, airplane mode on                        airplane_mode             airplane_mode (0.95)              4   PASS
+T11  Connected/no internet, other devices also offline router_or_isp             router_or_isp (0.85), ip_dns_config (0.60)4   FAIL - ip_dns_config also suggested
+T12  Wi-Fi list empty, others fine                     network_adapter_driver    network_adapter_driver (0.75)     4   PASS
+T13  Hot, loud fan, dusty vents                        dust_blocked_vents        dust_blocked_vents (0.85)         4   PASS
+T14  Hot but fan silent                                failed_fan                failed_fan (0.85)                 4   PASS
+T15  Hot, used on bed, user unsure about dust          blocked_airflow_surface   blocked_airflow_surface (0.75)    4   PASS
+T16  No sound, muted                                   muted                     muted (0.95)                      4   PASS
+T17  No sound, headphones connected                    wrong_output_device       wrong_output_device (0.80)        4   PASS
+T18  Muted AND headphones connected                    muted                     muted (0.95), wrong_output_device (0.80)4   FAIL - wrong_output_device also suggested
+T19  Flickering, external monitor fine                 panel_or_cable            graphics_driver (0.70)            3   FAIL - top was graphics_driver; graphics_driver also suggested
+T20  Flickering on external monitor too                graphics_driver           graphics_driver (0.70)            3   PASS
+T21  Flickers when lid is moved                        loose_display_cable       loose_display_cable (0.80), graphics_driver (0.70)3   PASS
+----------------------------------------------------------------------------------------------------------------------------------
+Passed 14/21  (67%)
+
